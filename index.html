@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>domain.central</title>
+<style>
+    /* === БАЗОВЫЕ СТИЛИ === */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+        background: #f0f0f0;
+        color: #222;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    
+    .window {
+        max-width: 1000px;
+        margin: 30px auto;
+        background: #fff;
+        border: 1px solid #b0b0b0;
+        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+    
+    .title-bar {
+        background: linear-gradient(to bottom, #4a90d9, #2a6cb8);
+        color: white;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .toolbar {
+        background: #f7f7f7;
+        border-bottom: 1px solid #ddd;
+        padding: 8px 12px;
+    }
+    
+    .breadcrumb {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    .breadcrumb a { color: #2a6cb8; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { color: #888; margin: 0 4px; }
+    
+    .status-bar {
+        background: #f7f7f7;
+        border-top: 1px solid #ddd;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: #555;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* === ВИД ДЛЯ ПК (ТАБЛИЦА) === */
+    .view-pc { display: block; }
+    .view-mobile { display: none; }
+
+    .pc-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .pc-table thead {
+        background: #fafafa;
+        border-bottom: 1px solid #ddd;
+    }
+    .pc-table th {
+        text-align: left;
+        padding: 8px 12px;
+        font-weight: 600;
+        font-size: 12px;
+        color: #555;
+        user-select: none;
+    }
+    .pc-table td {
+        padding: 8px 12px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .pc-table tr.file-row {
+        transition: background 0.15s;
+    }
+    .pc-table tr.file-row:hover {
+        background: #e8f0fb;
+    }
+    .pc-link {
+        color: #222;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+    }
+    .pc-table tr.file-row:hover .pc-link {
+        color: #2a6cb8;
+        text-decoration: underline;
+    }
+    .icon {
+        display: inline-block;
+        width: 24px;
+        text-align: center;
+        margin-right: 8px;
+        font-size: 18px;
+    }
+    .size, .date, .type {
+        color: #666;
+        font-size: 13px;
+    }
+
+    /* === ВИД ДЛЯ МОБИЛЬНОГО (КАРТОЧКИ) === */
+    @media (max-width: 768px) {
+        .view-pc { display: none; }
+        .view-mobile { display: block; }
+        
+        .window {
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+            min-height: 100vh;
+        }
+        
+        .title-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 12px 16px;
+            font-size: 16px;
+        }
+        
+        .toolbar {
+            padding: 10px 16px;
+        }
+        
+        .mobile-list {
+            padding: 8px 0;
+        }
+        
+        .mobile-card {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .mobile-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: #222;
+            transition: background 0.15s;
+        }
+        
+        .mobile-link:active {
+            background: #e8f0fb;
+        }
+        
+        .mobile-icon {
+            font-size: 28px;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        
+        .mobile-info {
+            flex: 1;
+            min-width: 0; /* Для работы text-overflow */
+        }
+        
+        .mobile-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .mobile-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .mobile-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .mobile-arrow {
+            font-size: 20px;
+            color: #ccc;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+        
+        .status-bar {
+            position: sticky;
+            bottom: 0;
+            padding: 10px 16px;
+            border-top: 1px solid #ddd;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="window">
+    <div class="title-bar">
+        <span>📁 domain.central</span>
+    </div>
+
+    <div class="toolbar">
+        <div class="breadcrumb">
+            <a href="#">🖥 Сервер</a>
+            <span class="sep">›</span>
+            <strong>domain.central</strong>
+        </div>
+    </div>
+
+    <!-- ================= ВИД ДЛЯ ПК ================= -->
+    <div class="content view-pc">
+        <table class="pc-table">
+            <thead>
+                <tr>
+                    <th style="width:55%">Имя</th>
+                    <th style="width:12%">Размер</th>
+                    <th style="width:15%">Тип</th>
+                    <th style="width:18%">Изменён</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/qr-check" target="_blank" title="Проверка фискального чека по QR-коду">
+                            <span class="icon">📄</span>Проверка фискального чека по QR-коду.html
+                        </a>
+                    </td>
+                    <td class="size">14.2 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/spp" target="_blank" title="Репозиторий СПП">
+                            <span class="icon">📄</span>Репозиторий СПП.html
+                        </a>
+                    </td>
+                    <td class="size">8.5 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/barcode-generator/" target="_blank" title="Генератор штрихкодов (CODE128, CODE39, EAN13, EAN8, UPC-A, ITF-14, MSI, Pharmacode)">
+                            <span class="icon">📄</span>Генератор штрихкодов (CODE128, CODE39, EAN13, EAN8, UPC-A, ITF-14, MSI, Pharmacode).html
+                        </a>
+                    </td>
+                    <td class="size">22.1 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/buffer/calctime.html" target="_blank" title="Калькулятор интервалов">
+                            <span class="icon">📄</span>Калькулятор интервалов.html
+                        </a>
+                    </td>
+                    <td class="size">5.3 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/buffer/shelflife.html" target="_blank" title="Срок годности">
+                            <span class="icon">📄</span>Срок годности товара.html
+                        </a>
+                    </td>
+                    <td class="size">6.1 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+                <tr class="file-row">
+                    <td>
+                        <a class="pc-link" href="https://srvdc.github.io/buffer/markdown.html" target="_blank" title="Калькулятор скидки">
+                            <span class="icon">📄</span>Калькулятор цены со скидкой (срок годности).html
+                        </a>
+                    </td>
+                    <td class="size">4.8 KB</td>
+                    <td class="type">HTML</td>
+                    <td class="date">--.--.----</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ================= ВИД ДЛЯ МОБИЛЬНОГО ================= -->
+    <div class="content view-mobile">
+        <div class="mobile-list">
+            
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/qr-check" target="_blank">
+                    <div class="mobile-icon">📱</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">qr-check.html</div>
+                        <div class="mobile-desc">Проверка фискального чека по QR-коду</div>
+                        <div class="mobile-meta">HTML • 14.2 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/spp" target="_blank">
+                    <div class="mobile-icon">📦</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">spp.html</div>
+                        <div class="mobile-desc">Репозиторий СПП</div>
+                        <div class="mobile-meta">HTML • 8.5 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/barcode-generator/" target="_blank">
+                    <div class="mobile-icon">📊</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">barcode-generator.html</div>
+                        <div class="mobile-desc">Генератор штрихкодов</div>
+                        <div class="mobile-meta">HTML • 22.1 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/buffer/calctime.html" target="_blank">
+                    <div class="mobile-icon">⏱️</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">calctime.html</div>
+                        <div class="mobile-desc">Калькулятор интервалов</div>
+                        <div class="mobile-meta">HTML • 5.3 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/buffer/shelflife.html" target="_blank">
+                    <div class="mobile-icon">📅</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">shelflife.html</div>
+                        <div class="mobile-desc">Срок годности</div>
+                        <div class="mobile-meta">HTML • 6.1 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+            <div class="mobile-card">
+                <a class="mobile-link" href="https://srvdc.github.io/buffer/markdown.html" target="_blank">
+                    <div class="mobile-icon">🏷️</div>
+                    <div class="mobile-info">
+                        <div class="mobile-name">markdown.html</div>
+                        <div class="mobile-desc">Калькулятор скидки</div>
+                        <div class="mobile-meta">HTML • 4.8 KB • 30.12.2026</div>
+                    </div>
+                    <div class="mobile-arrow">›</div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <span>Элементов: 6</span>
+        <span>domain.central</span>
+    </div>
+</div>
+
+</body>
+</html>
